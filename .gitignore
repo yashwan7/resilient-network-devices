@@ -12,3 +12,7 @@ firmware/relink_tinyml_mcxn236/artifacts/
 relink_shared/relink_secrets.h
 relink_shared/relink_delivery_secrets.h
 **/delivery.key
+**/node_modules/
+**/dist/
+**/.vercel/
+**/.env.local

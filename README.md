@@ -22,6 +22,7 @@ The Central board is not connected to UNO Q by USB; Field relays delivery receip
 - `firmware/relink_central/` — Central ESP32 firmware, OLED and durable packet spool.
 - `firmware/relink_tinyml_mcxn236/` — NXP model/inference firmware, UART protocol, build and host-validation tools.
 - `firmware/uno_q_linux/` — UNO Q SQLite store, serial/API service and receipt verification.
+- `relink-dashboard/` — React + TypeScript + Vite live network command center ([`relient-network.vercel.app`](https://relient-network.vercel.app)).
 
 Build notes: [NXP build](firmware/relink_tinyml_mcxn236/docs/BUILD.md), [NXP UART protocol and wiring](firmware/relink_tinyml_mcxn236/docs/UART_PROTOCOL.md), [UNO Q deployment](firmware/uno_q_linux/SERVICE.md).
 
