@@ -1,0 +1,18 @@
+[Unit]
+Description=RELINK serial collection and durable synchronization API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/arduino/relink
+Environment=RELINK_DB_PATH=/home/arduino/.local/share/relink/relink.sqlite3
+Environment=RELINK_USB_SERIAL=0001
+Environment=RELINK_USB_LOCATION=1-1.2
+ExecStart=/home/arduino/relink/venv/bin/python /home/arduino/relink/service.py
+Restart=always
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target
