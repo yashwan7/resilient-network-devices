@@ -1,0 +1,14 @@
+.DS_Store
+**/__pycache__/
+**/.venv/
+**/venv/
+*.py[cod]
+*.db
+*.db-wal
+*.db-shm
+firmware/relink_tinyml_mcxn236/.deps/
+firmware/relink_tinyml_mcxn236/build/
+firmware/relink_tinyml_mcxn236/artifacts/
+relink_shared/relink_secrets.h
+relink_shared/relink_delivery_secrets.h
+**/delivery.key

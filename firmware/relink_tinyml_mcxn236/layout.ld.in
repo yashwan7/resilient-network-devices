@@ -1,0 +1,39 @@
+ENTRY(ResetISR)
+MEMORY {
+  RAM (rwx) : ORIGIN = 0x20000000, LENGTH = 0x38000
+  /* Only the first bank is eligible for the signed application. */
+  APP (rx) : ORIGIN = 0x400, LENGTH = 0x7F800
+}
+REGION_ALIAS("CODE", @CODE_REGION@);
+SECTIONS {
+  .text : {
+    KEEP(*(.isr_vector))
+    . = ALIGN(4);
+    __data_section_table = .;
+    LONG(LOADADDR(.data)); LONG(ADDR(.data)); LONG(SIZEOF(.data));
+    __data_section_table_end = .;
+    __bss_section_table = .;
+    LONG(ADDR(.bss)); LONG(SIZEOF(.bss));
+    __bss_section_table_end = .;
+    *(.after_vectors*) *(.text .text.*) *(.rodata .rodata.*)
+    . = ALIGN(4);
+  } > CODE
+  .preinit_array : {
+    __preinit_array_start = .; KEEP(*(.preinit_array*)) __preinit_array_end = .;
+  } > CODE
+  .init_array : {
+    __init_array_start = .; KEEP(*(SORT(.init_array.*))) KEEP(*(.init_array)) __init_array_end = .;
+  } > CODE
+  .ARM.extab : { *(.ARM.extab*) } > CODE
+  .ARM.exidx : { __exidx_start = .; *(.ARM.exidx*) __exidx_end = .; } > CODE
+  .data : { *(.data .data.*) . = ALIGN(4); } > RAM @LOAD_REGION@
+  .bss (NOLOAD) : {
+    *(.bss .bss.*) *(COMMON)
+    . = ALIGN(8); end = .; _end = .;
+  } > RAM
+  _vStackTop = ORIGIN(RAM) + LENGTH(RAM);
+  _vStackBase = _vStackTop - 16K;
+  PROVIDE(__stack = _vStackTop);
+  ASSERT(end <= _vStackBase, "SRAM stack overlap")
+  ASSERT(ADDR(.text) == ORIGIN(CODE), "unexpected vector placement")
+}
