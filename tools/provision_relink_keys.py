@@ -17,10 +17,23 @@ def write_private(path: Path, data: bytes) -> None:
     try:
         offset = 0
         while offset < len(data):
-            offset += os.write(fd, data[offset:])
+            written = os.write(fd, data[offset:])
+            if written <= 0:
+                raise OSError("short write while creating private key file")
+            offset += written
         os.fchmod(fd, 0o600)
         os.fsync(fd)
-    finally:
+    except BaseException:
+        try:
+            os.close(fd)
+        except OSError:
+            pass
+        try:
+            path.unlink()
+        except OSError:
+            pass
+        raise
+    else:
         os.close(fd)
 
 
@@ -55,7 +68,7 @@ def main() -> None:
         for path, data in payloads:
             write_private(path, data)
             created.append(path)
-    except Exception:
+    except BaseException:
         for path in created:
             try:
                 path.unlink()
